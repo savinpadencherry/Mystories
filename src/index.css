@@ -1,0 +1,56 @@
+/* Mystories theme: night sea, fog, and one warm lamp colour for what is real. */
+:root {
+  --night: #0a1015;
+  --deep: #0f1b22;
+  --sea: #15313b;
+  --sea2: #1f4652;
+  --fog: #9fb3ba;
+  --mist: #c9d6da;
+  --paper: #e8eef0;
+  --lamp: #f3c35b;
+  --myth: #e0735a;
+  --true: #8fd0a6;
+  --line: rgba(201, 214, 218, 0.16);
+  --serif: 'IM Fell English', Georgia, serif;
+  --sans: Inter, system-ui, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; min-width: 0; }
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  background: var(--night);
+  color: var(--paper);
+  font: 17px/1.55 var(--sans);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3 { margin: 0; font-family: var(--serif); font-weight: 400; line-height: 1.08; text-wrap: balance; }
+p { margin: 0.45em 0; }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible { outline: 3px solid var(--lamp); outline-offset: 2px; }
+
+.btn {
+  min-height: 46px; padding: 0 20px; border-radius: 999px;
+  border: 1.5px solid var(--fog); background: transparent; color: var(--paper);
+  font-weight: 700; font-size: 15px;
+}
+.btn.solid { background: var(--lamp); border-color: var(--lamp); color: #1a1406; }
+.btn:disabled { opacity: 0.3; cursor: default; }
+
+.kicker { font-size: 13px; font-weight: 700; color: var(--fog); letter-spacing: 0.02em; }
+.title { font-size: clamp(32px, 7vw, 46px); margin: 6px 0 4px; }
+.lede { font-size: 18px; color: var(--mist); }
+.mute { color: var(--fog); }
+.panel { background: var(--deep); border: 1px solid var(--line); border-radius: 18px; padding: 16px; }
+.scene { width: 100%; height: auto; display: block; border-radius: 18px; }
+
+@keyframes pulse { 0%, 100% { opacity: 0.55; transform: scale(1); } 50% { opacity: 1; transform: scale(1.25); } }
+@keyframes drift { from { transform: translateX(0); } to { transform: translateX(-200px); } }
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+.shake { animation: shake 0.35s; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
